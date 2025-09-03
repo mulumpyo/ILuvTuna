@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org">
+ <head>
+ <meta charset="UTF-8">
+ <title>Insert title here</title>
+ </head>
+ <body>
+ <table>
+ <table>
+ <h1>사원 정보</h1>
+  <tr>
+  	<th>사번</th>
+    <td>[[${emp.employeeId}]]</td>
+  </tr>
+  <tr>
+    <th>이름</th>
+    <td>[[${emp.firstName + " " + emp.lastName}]]</td>
+  </tr>
+  <tr>
+    <th>급여</th>
+    <td>[[${#numbers.formatCurrency(emp.salary)}]]</td>
+  </tr>
+  <tr>
+    <th>입사일</th>
+    <td>[[${#dates.format(emp.hireDate, 'yyyy년 MMM dd일')}]]</td>
+  </tr>
+  <tr>
+    <th>부서명</th>
+    <td>[[${emp.dept.departmentName}]]</td>
+  </tr>
+</table>
+
+<p>[[${emp.getDept().getDepartmentName()}]]</p>
+
+ </table>
+ </body>
+ </html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+ <html xmlns:th="http://www.thymeleaf.org"
+ 	   xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+ 	   layout:decorate="~{layout/layout}">
+ <head>
+ <meta charset="UTF-8">
+ <title>Insert title here</title>
+ </head>
+ <body layout:fragment="content">
+ 
+<div class="container pt-4">
+ 
+
+ <div class="card mb-4">
+
+  <div class="card-header">
+    게시글 정보
+  </div>
+
+  <div class="card-body">
+    <h5 class="card-title"></h5>
+     <table class="table">
+      <tr>
+        <th>게시글 번호</th>
+        <td>[[${board.bno}]]</td>
+      </tr>
+      <tr>
+        <th>작성자</th>
+        <td>[[${board.writer}]]</td>
+      </tr>
+      <tr>
+        <th>제목</th>
+        <td>[[${board.title}]]</td>
+      </tr>
+      <tr>
+        <th>내용</th>
+        <td>[[${board.content}]]</td>
+      </tr>
+    </table>
+  </div>
+ </div>
+
+  <div class="card mb-4">
+    <div class="card-header">
+      댓글 목록
+    </div>
+    <div class="card-body">
+      <div id="replyList">
+        <div class="row">
+          <div class="col-lg-2 fw-bold">홍길동</div>
+          <div class="col-lg-6">댓글 잘 부탁드려요~~~</div>
+          <div class="col-lg-4">
+            <button class="btn btn-primary" id="btnReplyUpdateForm">수정</button>
+            <button class="btn btn-danger" id="btnReplyDelete">삭제</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <form id="replyForm">
+        <input type="text" name="reply">
+        <input type="text" name="replyer">
+        <input type="hidden" name="bno" th:value="${board.bno}">
+        <button type="button" id="insertReplyBtn">댓글저장</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+const url = "/reply";
+
+window.addEventListener("DOMContentLoaded", () => {
+  replyInsert();
+  replyList();
+});
+
+
+/*-------------------------------------
+댓글 조회 ajax 호출
+---------------------------------------*/
+const replyList = async () => {
+  const bno = replyForm.bno.value;
+  const url = `/board/${bno}/reply`;
+  console.log(url);
+  try {
+    const data = await fetch(url);
+    const result = await data.json();
+    replyListCallback(result);
+  } catch (e) {
+    console.error(e);
+  }
+};
+
+
+/*-------------------------------------
+댓글 조회 콜백
+---------------------------------------*/
+// function replyListCallback(result){
+// 	const replys = document.querySelector(".replys");
+// 	replys.innerHTML = "";
+// 	result.list.forEach(item => replys.insertAdjacentElement("beforeend", replyMake(item)) );
+// }
+
+const replyListCallback = (result) => {
+  const replys = document.querySelector("#replyList");
+  replys.innerHTML = "";
+  result.forEach(item => replys.insertAdjacentHTML("beforeend", replyMake(item)) );
+};
+
+
+/*-------------------------------------
+댓글 조회 태그 생성
+---------------------------------------*/
+
+const replyMake = (item) => {
+  return `
+    <div class="row mb-1" data-rno="${item.rno}">
+      <div class="col-lg-2 fw-bold">${item.replyer}</div>
+      <div class="col-lg-6">${item.reply}</div>
+      <div class="col-lg-4">
+        <button class="btn btn-primary btn-reply-update">수정</button>
+        <button class="btn btn-danger btn-reply-delete">삭제</button>
+      </div>
+    </div>`;
+};
+
+
+  /*-------------------------------------
+    등록 버튼 이벤트 지정
+  ---------------------------------------*/	
+const replyInsert = () => {
+	document
+    .querySelector("#insertReplyBtn")
+    .addEventListener("click", async () => {
+
+      //파라미터 만들기
+      const reply = replyForm.reply.value;
+      const replyer = replyForm.replyer.value;
+      const bno = replyForm.bno.value;
+
+      const param = {reply, replyer, bno}
+      
+      try {
+        const data = await fetch(url, {
+                        method:"post",
+                        headers: {
+                              "Content-Type": "application/json",
+                              // 'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                        body : JSON.stringify(param), 
+                      })
+        const result = await data.text();
+        console.log(result);
+        replyList();
+      } catch (e) {
+        console.error(e);
+      }
+
+      
+
+	}
+)
+}
+
+</script>
+<script th:inline="javascript">
+	let list = [[${board}]];
+	console.log(list);
+</script>
+ </body>
+ </html>
