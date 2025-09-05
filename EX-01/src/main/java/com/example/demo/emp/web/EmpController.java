@@ -17,16 +17,14 @@ public class EmpController {
 	@Autowired
 	EmpService empService;
 	
-	@GetMapping("empList")
+	@GetMapping("/empList")
 	public String empList(Model model, EmpVO emp, PageDTO paging) {
 		paging.setPageUnit(5);
-		paging.setTotalRecord(empService.getEmpList(emp));
 		return "empList";
 	}
 	
-	@GetMapping("emp")
+	@GetMapping("/emp")
 	public String empList(Model model, @RequestParam("employeeId") String employeeId) {
-		model.addAttribute("emp", empMapper.selectEmpById(employeeId));
 		return "emp";
 	}
 }

@@ -3,10 +3,11 @@ package com.yedam.collect;
 import lombok.*;
 
 @Data
+@AllArgsConstructor
 public class EmpVO {
 	
-	final private int empNo;
-	final private String eName;
-	private String dept;
+	private int empNo;
+	private String eName;
+	private int dept;
 	
 }

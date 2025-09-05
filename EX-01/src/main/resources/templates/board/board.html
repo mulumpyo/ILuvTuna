@@ -36,6 +36,13 @@
         <th>내용</th>
         <td>[[${board.content}]]</td>
       </tr>
+      <tr>
+        <th>첨부파일</th>
+        <td>
+			<a th:href="|/download/${board.attach}|" th:text="${board.attach}"></a>
+			<img th:src="|/upload/${board.attach}|">
+		</td>
+      </tr>
     </table>
   </div>
  </div>
@@ -161,9 +168,6 @@ const replyInsert = () => {
       } catch (e) {
         console.error(e);
       }
-
-      
-
 	}
 )
 }

@@ -1,5 +1,6 @@
 package com.example.demo.board.service;
 
+import java.io.File;
 import java.util.Date;
 
 import com.example.demo.common.PageDTO;
@@ -16,6 +17,7 @@ public class BoardVO extends PageDTO {
 	private String writer;
 	private Date regdate;
 	private Date updatedate;
+	private String attach;
 	
 	
 }

@@ -1,7 +1,11 @@
 server:
   port: 80
-  servlet:
-    context-path: /app
+#  servlet:
+#    context-path: /app
+
+file:
+  upload:
+    dir: c:/upload/
 
 spring:
   datasource:
@@ -11,6 +15,11 @@ spring:
     url: jdbc:log4jdbc:oracle:thin:@localhost:1521/xe
     username: jsp
     password: 1234
+#  servlet:
+#    multipart:
+#      max-file-size: 1024MB
+#      max-request-size: 4096mb
+      
 
 mybatis:
   configuration:
@@ -26,5 +35,5 @@ logging:
       sqltiming: info
     com:
       example:
-#        demo: debug
-    root: error
+        demo: debug
+    root: warn
